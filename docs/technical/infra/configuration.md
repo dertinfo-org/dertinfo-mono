@@ -203,8 +203,6 @@ Config Bicep creates the store and vault only. `[Import-DertInfoAppConfiguration
 | `Auth0:ManagementClientId`          | `auth0-managementclientid`        |
 | `WebClient:Auth0:ClientId`          | `webclient-auth0-clientid`        |
 | `PwaClient:Auth0:ClientId`          | `pwaclient-auth0-clientid`        |
-| `PwaClient:AppInsights:TelemetryId` | `appinsights-telemetryid`         |
-| `WebClient:AppInsights:TelemetryId` | `appinsights-telemetryid`         |
 | `StorageAccount:Images:Key`         | `az-storage-images-accountkey`    |
 | `StorageAccount:Functions:Key`      | `az-storage-functions-accountkey` |
 | `Mailgun:ApiKey`                    | `mailgun-apikey`                  |
@@ -263,7 +261,7 @@ Client-facing Auth0 client id / domain / audience still come from `GET /api/clie
 
 Those responses also include `appInsightsConnectionString`. The API copies the App Service setting `APPLICATIONINSIGHTS_CONNECTION_STRING`, which API infra sets from the monitoring component. The website and the app pass that string to the Application Insights browser SDK, so telemetry goes to the regional ingestion endpoint. An instrumentation key alone is rejected by `https://dc.services.visualstudio.com/v2/track`. Locally the setting is unset unless you add it to `api.env`, and the clients then leave telemetry off.
 
-`WebClient:AppInsights:TelemetryId` and `PwaClient:AppInsights:TelemetryId` stay in App Configuration so the Key Vault references still resolve at startup. The clients do not send that key.
+The catalog no longer has `WebClient:AppInsights:TelemetryId`, `PwaClient:AppInsights:TelemetryId`, or the Key Vault secret `appinsights-telemetryid`. Import does not delete keys that have been dropped from the catalog. After the API that no longer reads those keys is deployed, delete the two keys from App Configuration, then delete the vault secret. Leave the secret in place while the references are still in the store. The API will not start if a referenced secret is missing.
 
 ## Data paths
 
