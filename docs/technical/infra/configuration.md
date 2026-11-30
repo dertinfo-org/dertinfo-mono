@@ -261,6 +261,10 @@ Development SPA login on Azure uses **dertinfotest**. Hosted catalog callbacks a
 
 Client-facing Auth0 client id / domain / audience still come from `GET /api/clientconfiguration/web` and `/app` after the runtime JSON has supplied the API base.
 
+Those responses also include `appInsightsConnectionString`. The API copies the App Service setting `APPLICATIONINSIGHTS_CONNECTION_STRING`, which API infra sets from the monitoring component. The website and the app pass that string to the Application Insights browser SDK, so telemetry goes to the regional ingestion endpoint. An instrumentation key alone is rejected by `https://dc.services.visualstudio.com/v2/track`. Locally the setting is unset unless you add it to `api.env`, and the clients then leave telemetry off.
+
+`WebClient:AppInsights:TelemetryId` and `PwaClient:AppInsights:TelemetryId` stay in App Configuration so the Key Vault references still resolve at startup. The clients do not send that key.
+
 ## Data paths
 
 

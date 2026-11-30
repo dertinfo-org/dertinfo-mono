@@ -32,6 +32,7 @@ namespace DertInfo.Api.Controllers
                 var webClientSettings = new ClientConfigurationDto
                 {
                     AppInsightsTelemetryKey = _configuration["WebClient:AppInsights:TelemetryId"],
+                    AppInsightsConnectionString = _configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"],
                     Auth0Audience = _configuration["Auth0:Audience"],
                     Auth0CallbackUrl = _configuration["WebClient:Auth0:CallbackUrl"], // http://localhost:44200
                     Auth0ClientId = _configuration["WebClient:Auth0:ClientId"],
@@ -57,6 +58,7 @@ namespace DertInfo.Api.Controllers
                 var webClientSettings = new ClientConfigurationDto
                 {
                     AppInsightsTelemetryKey = _configuration["PwaClient:AppInsights:TelemetryId"],
+                    AppInsightsConnectionString = _configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"],
                     Auth0Audience = _configuration["Auth0:Audience"],
                     Auth0CallbackUrl = _configuration["PwaClient:Auth0:CallbackUrl"], // http://localhost:44300
                     Auth0ClientId = _configuration["PwaClient:Auth0:ClientId"],

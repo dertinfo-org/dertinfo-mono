@@ -8,7 +8,7 @@ export class EnvironmentConfig {
     auth0ClientId: string;
     auth0Audience: string;
     auth0TenantDomain: string;
-    appInsightsTelemetryKey: string;
+    appInsightsConnectionString: string;
     allowedDomains: Array<string>;
 }
 
@@ -21,7 +21,7 @@ export class ConfigurationService {
         auth0ClientId: '',
         auth0Audience: '',
         auth0TenantDomain: '',
-        appInsightsTelemetryKey: '',
+        appInsightsConnectionString: '',
         allowedDomains: []
     };
 
@@ -45,8 +45,8 @@ export class ConfigurationService {
         return this.config.auth0TenantDomain;
     }
 
-    public get appInsightsTelemetryKey(): string {
-        return this.config.appInsightsTelemetryKey;
+    public get appInsightsConnectionString(): string {
+        return this.config.appInsightsConnectionString;
     }
 
     public get configuration(): EnvironmentConfig {
@@ -78,7 +78,7 @@ export class ConfigurationService {
                     const subs = this.getRemoteConfiguration(http).subscribe({
                         next: (remoteData) => {
                             console.log('Applying Remote Configuration');
-                            this.config.appInsightsTelemetryKey = remoteData['appInsightsTelemetryKey'];
+                            this.config.appInsightsConnectionString = remoteData['appInsightsConnectionString'];
                             this.config.auth0Audience = remoteData['auth0Audience'];
                             this.config.auth0ClientId = remoteData['auth0ClientId'];
                             this.config.auth0TenantDomain = remoteData['auth0TenantDomain'];

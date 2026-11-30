@@ -44,12 +44,13 @@ export class AppInsightsService {
   }
 
   public initialiseInsights() {
-    if (this.configurationService.appInsightsTelemetryKey != null && this.configurationService.appInsightsTelemetryKey !== '') {
+    const connectionString = this.configurationService.appInsightsConnectionString;
+    if (connectionString != null && connectionString !== '') {
       this.insightsEnabled = true;
 
       this.appInsights = new ApplicationInsights({
         config: {
-          instrumentationKey: this.configurationService.appInsightsTelemetryKey,
+          connectionString: connectionString,
           enableAutoRouteTracking: true // option to log all route changes
         }
       });

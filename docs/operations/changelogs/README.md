@@ -8,6 +8,7 @@ For operational how-to (CI/CD setup, configuration), see the wider docs under [`
 
 | Completed | Title | Detail |
 |-----------|--------|--------|
+| 2026-11-30 | Website and app send Application Insights telemetry with the connection string | [2026-11-30-001-client-appinsights-connection-string.md](./2026-11-30-001-client-appinsights-connection-string.md) |
 | 2026-11-26 | Production SQL policy allows Basic and S0 | [2026-11-26-001-prd-sql-s0-policy.md](./2026-11-26-001-prd-sql-s0-policy.md) |
 | 2026-11-15 | App upgraded from Angular 21 to Angular 22 | [2026-11-15-010-app-angular-22.md](./2026-11-15-010-app-angular-22.md) |
 | 2026-11-15 | App upgraded from Angular 20 to Angular 21 | [2026-11-15-009-app-angular-21.md](./2026-11-15-009-app-angular-21.md) |
