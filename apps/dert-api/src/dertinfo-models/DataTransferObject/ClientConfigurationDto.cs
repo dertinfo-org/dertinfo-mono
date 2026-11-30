@@ -6,7 +6,6 @@ namespace DertInfo.Models.DataTransferObject
 {
     public class ClientConfigurationDto
     {
-        public string AppInsightsTelemetryKey { get; set; }
         public string AppInsightsConnectionString { get; set; }
         public string Auth0Audience { get; set; }
         public string Auth0CallbackUrl { get; set; }

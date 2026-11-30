@@ -46,8 +46,6 @@ namespace DertInfo.Api.UTests
             configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"].Returns(connectionString);
             configuration["Auth0:Audience"].Returns("audience");
             configuration["Auth0:Domain"].Returns("tenant.example");
-            configuration["WebClient:AppInsights:TelemetryId"].Returns("web-telemetry-id");
-            configuration["PwaClient:AppInsights:TelemetryId"].Returns("app-telemetry-id");
             configuration["WebClient:Auth0:CallbackUrl"].Returns("http://localhost:44200");
             configuration["PwaClient:Auth0:CallbackUrl"].Returns("http://localhost:44300");
             configuration["WebClient:Auth0:ClientId"].Returns("web-client-id");

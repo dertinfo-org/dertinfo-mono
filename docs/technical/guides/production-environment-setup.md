@@ -28,7 +28,6 @@ GitHub Actions → the named workflow → Run workflow → branch `main` → tar
 |------|------------|---------|
 | Milestone 1 | Workload client id and principal id for config, monitoring, storage, api, web, app, functions | Milestone 1 paste, then Subscription infra CD |
 | Milestone 1 | SQL admin group name and object id | Milestone 1 paste, then milestone 3 |
-| Milestone 2 | Application Insights instrumentation key | Milestone 5 |
 | Milestone 2 | Images account key for `stprddertinfoimagesuks` | Milestone 5 |
 | Milestone 4 | Web and app `defaultHostname`, and both deployment tokens | Milestones 5, 7, and 9 |
 
@@ -70,20 +69,14 @@ az role assignment create --assignee-object-id $me --assignee-principal-type Use
 az role assignment create --assignee-object-id $me --assignee-principal-type User --role "App Configuration Data Owner" --scope $scope
 ```
 
-6. **Machine.** Record the instrumentation key, because Key Vault must hold it before the API starts. The website and the app do not send this key. They use `APPLICATIONINSIGHTS_CONNECTION_STRING`, which API infra sets on the App Service from the same component.
-
-```powershell
-az monitor app-insights component show --resource-group rg-prd-dertinfo-monitoring-uks --app appi-prd-dertinfo-monitoring-uks --query instrumentationKey -o tsv
-```
-
-7. **GitHub.** Dispatch **Storage infra CD** while `flagSqlServerIsReady`, `flagImagesFunctionAppReady`, and `flagImagesEventGridReady` in [`infra/bicep/storage/main.prod.bicepparam`](../../../infra/bicep/storage/main.prod.bicepparam) are still `false`, because this run creates only the images account.
-8. **Machine.** Record the images account key, because the API still authenticates to that account with a key.
+6. **GitHub.** Dispatch **Storage infra CD** while `flagSqlServerIsReady`, `flagImagesFunctionAppReady`, and `flagImagesEventGridReady` in [`infra/bicep/storage/main.prod.bicepparam`](../../../infra/bicep/storage/main.prod.bicepparam) are still `false`, because this run creates only the images account.
+7. **Machine.** Record the images account key, because the API still authenticates to that account with a key.
 
 ```powershell
 az storage account keys list --resource-group rg-prd-dertinfo-storage-uks --account-name stprddertinfoimagesuks --query "[0].value" -o tsv
 ```
 
-**Done when:** `kv-prd-dertinfo-uks`, `appcs-prd-dertinfo-config-uks`, `appi-prd-dertinfo-monitoring-uks`, and `stprddertinfoimagesuks` exist, and both keys are written down.
+**Done when:** `kv-prd-dertinfo-uks`, `appcs-prd-dertinfo-config-uks`, `appi-prd-dertinfo-monitoring-uks`, and `stprddertinfoimagesuks` exist, and the images account key is written down. The website and the app take `APPLICATIONINSIGHTS_CONNECTION_STRING` from the API. API infra sets that app setting from the monitoring component.
 
 ## Milestone 3 — Production SQL server exists
 
@@ -119,7 +112,7 @@ az staticwebapp secrets list --resource-group rg-prd-dertinfo-app-uks --name swa
 
 Use the hostnames and tokens from milestone 4. `Cors:AllowedOrigins` has no space after commas, because the API splits on `,` and does not trim.
 
-1. **Machine.** Copy [`kv-secrets.production.json.example`](../../../infra/configuration/kv-secrets.production.json.example) to gitignored `kv-secrets.production.json` and fill the recorded insights key, images key, `sql-prd-dertinfo-storage-uks.database.windows.net`, `sqldb-prd-dertinfo-storage-uks`, the live Auth0 ids and management secret, the live email keys, and any non-empty placeholder for `az-storage-functions-accountkey`, because the Functions host storage has shared keys disabled and the loader rejects an empty secret.
+1. **Machine.** Copy [`kv-secrets.production.json.example`](../../../infra/configuration/kv-secrets.production.json.example) to gitignored `kv-secrets.production.json` and fill the images key, `sql-prd-dertinfo-storage-uks.database.windows.net`, `sqldb-prd-dertinfo-storage-uks`, the live Auth0 ids and management secret, the live email keys, and any non-empty placeholder for `az-storage-functions-accountkey`, because the Functions host storage has shared keys disabled and the loader rejects an empty secret.
 2. **Machine.** Run `.\Configuration\New-DertInfoConfigKeyVaultSecrets.ps1 -GitHubEnvironment production`, because App Configuration references those vault secrets.
 3. **Machine.** Add `keyValues` to [`app-config.production.json`](../../../infra/configuration/app-config.production.json) for Auth0 domain `dertinfo.eu.auth0.com`, audience `api.dertinfo.co.uk`, image account `stprddertinfoimagesuks` and its endpoints, and API URIs `https://app-prd-dertinfo-api-uks.azurewebsites.net/api`. Set `MailGun:Enabled` and `SendGrid:Enabled` to the live values. Set callback and CORS to the API hostname for this first import. Run `.\Configuration\Import-DertInfoAppConfiguration.ps1 -GitHubEnvironment production -Force`.
 4. **GitHub.** Store the tokens as secrets `AZURE_STATICWEBAPP_WEB_DEPLOYTOKEN_PRD` and `AZURE_STATICWEBAPP_APP_DEPLOYTOKEN_PRD`. Set `AZURE_WEBAPP_API_RESOURCENAME` to `app-prd-dertinfo-api-uks`. Set `AZURE_STATICWEBAPP_WEB_CALLBACKURL` and `AZURE_STATICWEBAPP_APP_CALLBACKURL` to `https://` plus the recorded hostname, with no trailing slash, because source CD writes those origins into `app.config.json`.

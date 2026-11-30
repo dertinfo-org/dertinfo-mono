@@ -21,10 +21,6 @@
       "prompt": "PWA client Auth0 Client ID"
     },
     {
-      "name": "appinsights-telemetryid",
-      "prompt": "Application Insights instrumentation key (appi-dev-dertinfo-monitoring-uks)"
-    },
-    {
       "name": "az-storage-images-accountkey",
       "prompt": "Images storage account key (stdevdertinfoimagesuks)"
     },
@@ -65,14 +61,6 @@
     {
       "key": "PwaClient:Auth0:ClientId",
       "secretName": "pwaclient-auth0-clientid"
-    },
-    {
-      "key": "PwaClient:AppInsights:TelemetryId",
-      "secretName": "appinsights-telemetryid"
-    },
-    {
-      "key": "WebClient:AppInsights:TelemetryId",
-      "secretName": "appinsights-telemetryid"
     },
     {
       "key": "StorageAccount:Images:Key",

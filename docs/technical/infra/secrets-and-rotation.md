@@ -21,7 +21,6 @@ Operational / management access to third-party dashboards is typically via the o
 |--------|---------|
 | Images storage account access key | API writes original images to blob storage (`az-storage-images-accountkey`) |
 | Function app storage account access key | **Leftover catalog** (`az-storage-functions-accountkey` / `StorageAccount:Functions:Key`). New-stack Flex host storage is identity-only (`allowSharedKeyAccess: false`); the API does not read this key. Remove with [issue 115](https://github.com/dertinfo/dertinfo-mono/issues/115). |
-| Application Insights instrumentation key | Still referenced from App Configuration (`appinsights-telemetryid`) so the API can start. Website and app telemetry use the API app setting `APPLICATIONINSIGHTS_CONNECTION_STRING` instead. Not a credential. |
 | Auth0 Management Client ID | M2M client id (`auth0-managementclientid`; obfuscated in Key Vault) |
 | Web Auth0 Client ID | Website SPA client id (`webclient-auth0-clientid`; obfuscated in Key Vault) |
 | PWA Auth0 Client ID | PWA SPA client id (`pwaclient-auth0-clientid`; obfuscated in Key Vault) |
@@ -51,7 +50,6 @@ Do not put these values in Bicep. Config Bicep creates the vault and App Configu
 | `auth0-managementclientid` | `Auth0:ManagementClientId` |
 | `webclient-auth0-clientid` | `WebClient:Auth0:ClientId` |
 | `pwaclient-auth0-clientid` | `PwaClient:Auth0:ClientId` |
-| `appinsights-telemetryid` | `PwaClient:AppInsights:TelemetryId` and `WebClient:AppInsights:TelemetryId` |
 | `az-storage-images-accountkey` | `StorageAccount:Images:Key` |
 | `az-storage-functions-accountkey` | `StorageAccount:Functions:Key` |
 | `mailgun-apikey` | `Mailgun:ApiKey` |
