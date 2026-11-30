@@ -70,7 +70,7 @@ az role assignment create --assignee-object-id $me --assignee-principal-type Use
 az role assignment create --assignee-object-id $me --assignee-principal-type User --role "App Configuration Data Owner" --scope $scope
 ```
 
-6. **Machine.** Record the instrumentation key, because Key Vault must hold it before the API starts.
+6. **Machine.** Record the instrumentation key, because Key Vault must hold it before the API starts. The website and the app do not send this key. They use `APPLICATIONINSIGHTS_CONNECTION_STRING`, which API infra sets on the App Service from the same component.
 
 ```powershell
 az monitor app-insights component show --resource-group rg-prd-dertinfo-monitoring-uks --app appi-prd-dertinfo-monitoring-uks --query instrumentationKey -o tsv

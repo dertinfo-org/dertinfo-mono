@@ -8,7 +8,7 @@ export class EnvironmentConfig {
     auth0ClientId: string;
     auth0Audience: string;
     auth0TenantDomain: string;
-    appInsightsTelemetryKey: string;
+    appInsightsConnectionString: string;
     allowedDomains: Array<string>;
 }
 
@@ -17,7 +17,7 @@ export class EnvironmentConfig {
  *
  * API base, Auth0 callback, and allowed domains: always assets/app.config.json
  * (checked-in local values, or overwritten in dist by CD per GitHub Environment).
- * Auth0 client id / domain / audience: GET {apiUrl}/clientconfiguration/web.
+ * Auth0 client id / domain / audience, and the Application Insights connection string: GET {apiUrl}/clientconfiguration/web.
  *
  * AuthClientConfig.set in app.module APP_INITIALIZER consumes these values after loadConfig resolves.
  *
@@ -36,7 +36,7 @@ export class ConfigurationService {
         auth0ClientId: '',
         auth0Audience: '',
         auth0TenantDomain: '',
-        appInsightsTelemetryKey: '',
+        appInsightsConnectionString: '',
         allowedDomains: []
     };
 
@@ -64,8 +64,8 @@ export class ConfigurationService {
         return this.config.auth0TenantDomain;
     }
 
-    public get appInsightsTelemetryKey(): string {
-        return this.config.appInsightsTelemetryKey;
+    public get appInsightsConnectionString(): string {
+        return this.config.appInsightsConnectionString;
     }
 
     public get configuration(): EnvironmentConfig {
@@ -93,7 +93,7 @@ export class ConfigurationService {
                     const subs = this.getRemoteConfiguration().subscribe({
                         next: (remoteData) => {
                             console.log('Applying Remote Configuration');
-                            this.config.appInsightsTelemetryKey = remoteData['appInsightsTelemetryKey'];
+                            this.config.appInsightsConnectionString = remoteData['appInsightsConnectionString'];
                             this.config.auth0Audience = remoteData['auth0Audience'];
                             this.config.auth0ClientId = remoteData['auth0ClientId'];
                             this.config.auth0TenantDomain = remoteData['auth0TenantDomain'];

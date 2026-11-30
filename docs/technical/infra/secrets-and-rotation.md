@@ -2,7 +2,7 @@
 name: Secrets and rotation
 type: infra
 status: active
-updated: 2026-10-17
+updated: 2026-11-30
 ---
 
 # Secrets inventory and rotation
@@ -21,7 +21,7 @@ Operational / management access to third-party dashboards is typically via the o
 |--------|---------|
 | Images storage account access key | API writes original images to blob storage (`az-storage-images-accountkey`) |
 | Function app storage account access key | **Leftover catalog** (`az-storage-functions-accountkey` / `StorageAccount:Functions:Key`). New-stack Flex host storage is identity-only (`allowSharedKeyAccess: false`); the API does not read this key. Remove with [issue 115](https://github.com/dertinfo/dertinfo-mono/issues/115). |
-| Application Insights instrumentation key | Web and PWA telemetry (`appinsights-telemetryid`; not a credential, stored in Key Vault for obfuscation) |
+| Application Insights instrumentation key | Still referenced from App Configuration (`appinsights-telemetryid`) so the API can start. Website and app telemetry use the API app setting `APPLICATIONINSIGHTS_CONNECTION_STRING` instead. Not a credential. |
 | Auth0 Management Client ID | M2M client id (`auth0-managementclientid`; obfuscated in Key Vault) |
 | Web Auth0 Client ID | Website SPA client id (`webclient-auth0-clientid`; obfuscated in Key Vault) |
 | PWA Auth0 Client ID | PWA SPA client id (`pwaclient-auth0-clientid`; obfuscated in Key Vault) |
