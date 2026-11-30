@@ -261,7 +261,7 @@ Client-facing Auth0 client id / domain / audience still come from `GET /api/clie
 
 Those responses also include `appInsightsConnectionString`. The API copies the App Service setting `APPLICATIONINSIGHTS_CONNECTION_STRING`, which API infra sets from the monitoring component. The website and the app pass that string to the Application Insights browser SDK, so telemetry goes to the regional ingestion endpoint. An instrumentation key alone is rejected by `https://dc.services.visualstudio.com/v2/track`. Locally the setting is unset unless you add it to `api.env`, and the clients then leave telemetry off.
 
-The catalog no longer has `WebClient:AppInsights:TelemetryId`, `PwaClient:AppInsights:TelemetryId`, or the Key Vault secret `appinsights-telemetryid`. Import does not delete keys that have been dropped from the catalog. After the API that no longer reads those keys is deployed, delete the two keys from App Configuration, then delete the vault secret. Leave the secret in place while the references are still in the store. The API will not start if a referenced secret is missing.
+The catalog no longer has `WebClient:AppInsights:TelemetryId`, `PwaClient:AppInsights:TelemetryId`, or the Key Vault secret `appinsights-telemetryid`. Those references and the secret were removed from the development and production stores on 2026-11-30. Import does not put them back, because they are not in the catalog. Import also does not delete a key that is later dropped from the catalog. If a Key Vault reference is still in the store, leave its secret in place until that reference is gone. The API will not start if a referenced secret is missing.
 
 ## Data paths
 
