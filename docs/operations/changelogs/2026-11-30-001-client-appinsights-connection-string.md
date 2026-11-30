@@ -6,6 +6,8 @@ The website and the app now initialise `@microsoft/applicationinsights-web` with
 
 The responses still include `appInsightsTelemetryKey`. The new clients do not send it. `WebClient:AppInsights:TelemetryId` and `PwaClient:AppInsights:TelemetryId` stay in App Configuration so those Key Vault references still resolve when the API starts.
 
+Pull request: https://github.com/dertinfo-org/dertinfo-mono/pull/166
+
 ## Why the work was completed
 
 Workspace-based Application Insights no longer accepts telemetry sent with only an instrumentation key. The browser SDK was posting to the global endpoint `https://dc.services.visualstudio.com/v2/track`, and development answered 400. Page views, exceptions, and events from the website and the app were dropped in development and in production.
