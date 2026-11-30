@@ -6,6 +6,8 @@
 
 `WebClient:AppInsights:TelemetryId`, `PwaClient:AppInsights:TelemetryId`, and the Key Vault secret name `appinsights-telemetryid` are removed from the development and production App Configuration catalogs, the secret examples, and the operator docs. Config Bicep does not define those keys. The import script writes the catalog and does not delete a key that has been dropped from it.
 
+Pull request: https://github.com/dertinfo-org/dertinfo-mono/pull/167
+
 ## Why the work was completed
 
 The connection string is what the browser SDK needs, and both clients are deployed with it. Leaving the instrumentation key on the response and in App Configuration kept a value that nothing reads. The API still resolves every Key Vault reference in the store at startup, so the catalog and the docs had to stop telling operators to keep that secret.
