@@ -37,7 +37,4 @@ The connection string carries the regional ingestion endpoint. There is one Appl
 
 ## Any remaining issues that we may wish to address
 
-- Source CD for the API, website, and app starts together on merge. Deploy the API before the website and the app, in development and again in production. Until the API is serving `appInsightsConnectionString`, the new clients leave telemetry off.
-- After both new clients are what people load, remove `AppInsightsTelemetryKey` from the client-configuration response. [Issue 165](https://github.com/dertinfo-org/dertinfo-mono/issues/165).
-- Removing that field does not allow deletion of `appinsights-telemetryid`. Remove the App Configuration Key Vault references for `WebClient:AppInsights:TelemetryId` and `PwaClient:AppInsights:TelemetryId` first. The API will not start if a referenced secret is missing.
-- Confirm a track POST from a development client is accepted and the event appears in `appi-dev-dertinfo-monitoring-uks`.
+- None. The follow-up landed the same day. [Pull request 167](https://github.com/dertinfo-org/dertinfo-mono/pull/167) removed `appInsightsTelemetryKey` from the client-configuration response and dropped the telemetry-id keys from the catalogs. The live App Configuration references and the vault secret `appinsights-telemetryid` were then removed in development and production. Development client telemetry is being accepted. [Issue 165](https://github.com/dertinfo-org/dertinfo-mono/issues/165) is closed.

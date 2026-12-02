@@ -33,5 +33,4 @@ The connection string is what the browser SDK needs, and both clients are deploy
 
 ## Any remaining issues that we may wish to address
 
-- After this API is deployed, delete `WebClient:AppInsights:TelemetryId` and `PwaClient:AppInsights:TelemetryId` from `appcs-dev-dertinfo-config-uks` (label `Development`) and `appcs-prd-dertinfo-config-uks` (label `Production`). Then delete the vault secret `appinsights-telemetryid`. Leave the secret while those references are still in the store.
-- Follow-up to [issue 165](https://github.com/dertinfo-org/dertinfo-mono/issues/165) and [pull request 166](https://github.com/dertinfo-org/dertinfo-mono/pull/166).
+- None. On 2026-11-30 the App Configuration references and the vault secret `appinsights-telemetryid` were removed in development and in production. Development was checked afterwards: the API is up and client telemetry is being accepted. [Issue 165](https://github.com/dertinfo-org/dertinfo-mono/issues/165) was already closed by [pull request 166](https://github.com/dertinfo-org/dertinfo-mono/pull/166).
